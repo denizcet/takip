@@ -53,6 +53,23 @@ body[data-tab="0"] #today,body[data-tab="1"] .cols>section:nth-child(1),body[dat
 #today h3{font-size:.9rem;color:var(--mut);margin:1rem 0 .4rem}#today .seg{display:flex;gap:.35rem}#today .seg button{flex:1;padding:0}
 #today input{width:100%;height:3rem;font-size:1.1rem;text-align:center}
 }
+.cols td input{width:44px;min-width:44px;font-size:14px;font-weight:600}
+th,thead th span{font-weight:400;font-size:13px;color:var(--ink)}
+:root{--mut:#c3c6cd}
+.cols td input{font-weight:400;font-size:15px}
+[hidden]{display:none!important}
+#fab{position:fixed;right:1rem;bottom:1rem;background:#26a641;color:#06210d;border-radius:2rem;padding:.8rem 1.2rem;font-weight:600;box-shadow:0 4px 14px #0008;z-index:2}
+@media(max-width:700px){#fab{bottom:calc(5rem + env(safe-area-inset-bottom,0px))}#today{padding-bottom:4rem!important}}
+dialog{width:min(30rem,calc(100% - 1.5rem));background:var(--bg);color:var(--ink);border:1px solid #3a3d45;border-radius:1.25rem;padding:1rem}
+dialog::backdrop{background:#000a}dialog textarea{height:5rem;border-radius:.6rem;padding:.5rem}dialog input[type=file]{width:100%;margin:.5rem 0}
+#items .row{margin:.35rem 0;flex-wrap:nowrap}#items input{width:6rem;flex:none}
+#mfab{position:fixed;left:1rem;bottom:1rem;border-radius:2rem;padding:.8rem 1.2rem;z-index:2;box-shadow:0 4px 14px #0008}
+@media(max-width:700px){#mfab{display:none}#nav button{font-size:12px}}
+.macros{display:grid;grid-template-columns:repeat(4,1fr);gap:.4rem;margin:.75rem 0;text-align:center}.macros div{background:var(--cell);border-radius:.6rem;padding:.4rem}.macros b{display:block;font-size:1.1rem}
+.meal{border-top:1px solid var(--cell);padding:.5rem 0}.meal p{margin:.2rem 0}
+#meals{position:fixed;inset:0;margin:0;width:100%;max-width:none;height:100%;max-height:none;border:0;border-radius:0;overflow:auto;z-index:3;padding:calc(1rem + env(safe-area-inset-top,0px)) max(1rem,calc(50% - 20rem)) 6rem}
+#fab{z-index:4}#nav{z-index:5}
+.icons button{width:3.2rem;height:3.2rem;padding:0;display:grid;place-items:center;border-radius:1rem}.icons svg{width:1.6rem;height:1.6rem}
 </style>
 </head>
 <body>
@@ -64,7 +81,7 @@ body[data-tab="0"] #today,body[data-tab="1"] .cols>section:nth-child(1),body[dat
 <div class="top"><span id="streak"></span><small>Gri: boş. Yeşil ne kadar parlaksa skor o kadar yüksek.</small></div>
 </section>
 <section><h2>Uyku (saat)</h2><div class="scroll"><table id="sleepT"></table></div></section>
-<section><h2>Mod</h2><div class="scroll"><table id="moodT"></table></div>
+<section><h2>Modum</h2><div class="scroll"><table id="moodT"></table></div>
 
 <details><summary>Yedek</summary><textarea id="bk" aria-label="Yedek metni"></textarea><div class="chips"><button id="exp">Yedek oluştur</button><button id="imp">Geri yükle</button></div></details>
 </section>
@@ -74,11 +91,89 @@ body[data-tab="0"] #today,body[data-tab="1"] .cols>section:nth-child(1),body[dat
 <div class="chips" id="login" hidden><input type="email" id="mail" placeholder="E-posta" aria-label="E-posta"><input type="password" id="pw" placeholder="Şifre (en az 6)" aria-label="Şifre"><button id="in">Giriş yap</button><button id="up">Hesap oluştur</button></div>
 <nav id="nav"></nav>
 </main>
+<button id="fab">+ Yemek ekle</button><button id="mfab">Öğünlerim</button>
+<dialog id="meals">
+<div class="top"><h2>Öğünlerim</h2><button id="mx" aria-label="Kapat">✕</button></div>
+<div class="top" style="flex-wrap:nowrap;margin:.75rem 0"><button id="mprev" aria-label="Önceki gün">‹</button><h1 id="mdate" style="font-size:1.7rem;text-align:center"></h1><button id="mnext" aria-label="Sonraki gün">›</button></div>
+<input type="hidden" id="md">
+<div class="macros" id="macros"></div>
+<div id="mlist"></div>
+</dialog>
+<dialog id="food">
+<div class="top"><h2>Yemek ekle</h2><button id="fx" aria-label="Kapat">✕</button></div>
+<input type="hidden" id="fd">
+<textarea id="ft" placeholder="Örn. 150 g tavuk, 2 avuç pilav, 1 kaşık zeytinyağı" aria-label="Ne yedin"></textarea>
+<div class="chips icons"><button id="cam" aria-label="Fotoğraf çek" title="Fotoğraf çek"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l1.5-2.5h7L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="3.5"/></svg></button><button id="gal" aria-label="Dosyadan seç" title="Dosyadan seç"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="M21 16l-5-5L5 20"/></svg></button></div>
+<input type="file" id="fcam" accept="image/*" capture="environment" hidden><input type="file" id="fp" accept="image/*" hidden>
+<p><small id="fname"></small></p>
+<button id="fc">Hesapla</button>
+<div id="items"></div>
+<p id="fm" role="status"></p>
+<button id="fa" hidden>Geri al</button>
+</dialog>
+<script type="module">
+const $=id=>document.getElementById(id);let model;
+async function getModel(){
+if(model)return model;
+const base='https://www.gstatic.com/firebasejs/12.5.0/';
+const [{initializeApp},{getAI,getGenerativeModel,GoogleAIBackend}]=await Promise.all([import(base+'firebase-app.js'),import(base+'firebase-ai.js')]);
+const ai=getAI(initializeApp(window.FIREBASE,'ai'),{backend:new GoogleAIBackend()});
+return model=getGenerativeModel(ai,{model:'gemini-3.5-flash-lite',generationConfig:{responseMimeType:'application/json'}})}
+async function photo(file){
+const img=await createImageBitmap(file),r=Math.min(1,1024/Math.max(img.width,img.height)),c=document.createElement('canvas');
+c.width=img.width*r;c.height=img.height*r;c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+return{inlineData:{mimeType:'image/jpeg',data:c.toDataURL('image/jpeg',.85).split(',')[1]}}}
+const sum=()=>[...$('items').querySelectorAll('input')].reduce((a,i)=>a+(Math.max(0,Math.round(+i.value))||0),0);
+let file=null,meal=null,day='';
+const pickFile=f=>{file=f||null;$('fname').textContent=file?'Fotoğraf hazır ✓':''};
+$('cam').onclick=()=>$('fcam').click();$('gal').onclick=()=>$('fp').click();
+for(const id of['fcam','fp'])$(id).onchange=()=>{pickFile($(id).files[0]);$(id).value=''};
+const num=v=>Math.max(0,Math.round(+v)||0);
+const apply=()=>{const rows=[...$('items').querySelectorAll('input')];
+meal.items=rows.map(i=>{const o=i.orig,k=num(i.value),r=o.kcal?k/o.kcal:1;return{name:o.name,kcal:k,p:num(o.p*r),c:num(o.c*r),f:num(o.f*r)}});
+window.setMeal(day,meal);$('fm').textContent=meal.items.reduce((a,x)=>a+x.kcal,0)+' kcal güne eklendi. Günün toplamı: '+window.getKcal(day)};
+const clear=()=>{meal=null;$('fd').disabled=false;$('items').replaceChildren();$('fa').hidden=true;$('fm').textContent=''};
+$('fab').onclick=()=>{clear();$('ft').value='';pickFile(null);$('fd').value=$('meals').open?$('md').value:window.activeDay();$('food').showModal()};
+$('fx').onclick=()=>$('food').close();
+$('fc').onclick=async()=>{
+const text=$('ft').value.trim(),date=$('fd').value;
+if(!date)return;
+if(!text&&!file){$('fm').textContent='Ne yediğini yaz ya da fotoğraf seç.';return}
+clear();$('fc').disabled=true;$('fm').textContent='Hesaplanıyor…';
+try{
+const parts=['Sen bir kalori tahmin yardımcısısın. Kullanıcının yediklerini (Türkçe yazı ve/veya fotoğraf) kalemlere ayır, her biri için kcal tahmin et. Gram verilmişse onu esas al; avuç, kaşık gibi ölçüleri makul gram karşılığına çevir. Yalnızca şu JSON biçiminde yanıt ver: {"items":[{"name":"yemek ve tahmini miktar","kcal":0,"protein":0,"karb":0,"yag":0}]}. protein, karb ve yag gram cinsinden. Yemek yoksa items boş olsun.\nKullanıcının notu: '+text];
+if(file)parts.push(await photo(file));
+const res=await(await getModel()).generateContent(parts);
+const items=JSON.parse(res.response.text()).items;
+if(!items.length){$('fm').textContent='Yemek bulunamadı, biraz daha ayrıntı yaz.';return}
+$('items').replaceChildren(...items.map(x=>{const row=document.createElement('label');row.className='row';const n=document.createElement('span');n.textContent=x.name;const i=document.createElement('input');i.type='number';i.min=0;i.value=num(x.kcal);i.orig={name:String(x.name),kcal:num(x.kcal),p:num(x.protein),c:num(x.karb),f:num(x.yag)};i.onchange=apply;row.append(n,i);return row}));
+meal={id:Date.now(),t:new Date().toLocaleTimeString('tr-TR',{hour:'2-digit',minute:'2-digit'})};
+day=date;$('fd').disabled=true;apply();$('fa').hidden=false;$('ft').value='';pickFile(null)
+}catch(e){console.error(e);$('fm').textContent='Hesaplanamadı: '+(e.message||e)}
+finally{$('fc').disabled=false}};
+$('fa').onclick=()=>{window.removeMeal(day,meal.id);clear();$('fm').textContent='Geri alındı.'};
+const el=(t,x)=>{const e=document.createElement(t);if(x!=null)e.textContent=x;return e};
+function list(){
+if(!$('md').value)$('md').value=window.activeDay();
+$('mdate').textContent=new Date($('md').value+'T12:00').toLocaleDateString('tr-TR',{day:'numeric',month:'long',year:'numeric'});
+const k=$('md').value,ms=window.getMeals(k),all=ms.flatMap(m=>m.items),add=f=>all.reduce((a,x)=>a+(x[f]||0),0),kc=window.getKcal(k);
+$('macros').replaceChildren(...[['Kalori',kc===''?0:kc],['Protein',add('p')+' g'],['Karb',add('c')+' g'],['Yağ',add('f')+' g']].map(([n,v])=>{const d=el('div');d.append(el('small',n),el('b',v));return d}));
+$('mlist').replaceChildren(...(ms.length?ms.map((m,n)=>{const d=el('div');d.className='meal';const top=el('div');top.className='top';const del=el('button','Sil');
+del.onclick=()=>{window.removeMeal(k,m.id);list()};
+top.append(el('b',(n+1)+'. öğün · '+m.t+' · '+m.items.reduce((a,x)=>a+x.kcal,0)+' kcal'),del);
+d.append(top,...m.items.map(x=>el('p',x.name+': '+x.kcal+' kcal, P '+x.p+' · K '+x.c+' · Y '+x.f+' g')));return d}):[el('p','Bu gün için kayıtlı öğün yok.')]))}
+window.openMeals=()=>{$('md').value=window.activeDay();list();$('meals').show();document.querySelectorAll('#nav button').forEach((b,i,a)=>b.setAttribute('aria-pressed',i===a.length-1))};
+$('mfab').onclick=window.openMeals;$('mx').onclick=()=>window.tab(+document.body.dataset.tab);
+$('food').addEventListener('close',()=>{if($('meals').open)list()});const move=n=>{const d=new Date($('md').value+'T12:00');d.setDate(d.getDate()+n);$('md').value=new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10);list()};
+$('mprev').onclick=()=>move(-1);$('mnext').onclick=()=>move(1);
+</script>
+
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script><script src="config.js"></script>
 <script>
 const $=id=>document.getElementById(id),KEY='takip-v3';
 const H=['Ağırlık antrenmanı','Kardiyo','Sağlıklı yemek','Gece yemek yemedim','Kitap okudum','İngilizce çalıştım','Gitar çaldım'];
-const MOOD=[[3,'İyi'],[2,'Orta'],[1,'Kötü']],TARGET=2300;
+const MOOD=[[3,'İyi'],[2,'Orta'],[1,'Kötü']],TARGET=2300,CARDIO_TARGET=2500;
+const goal=d=>d?.h?.includes(1)?CARDIO_TARGET:TARGET;
 let D={};
 try{const s=localStorage.getItem(KEY);if(s)D=JSON.parse(s);else{D=JSON.parse(localStorage.getItem('takip-v2'))||{};for(const d of Object.values(D))d.h=d.h.filter(i=>i!==3)}}catch(e){}
 const iso=d=>new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10);
@@ -88,7 +183,7 @@ const has=v=>v!==undefined&&v!=='';
 const clamp=v=>Math.max(.15,Math.min(1,v));
 const sleepS=d=>has(d?.sleep)?clamp((d.sleep-3)/5):0;
 const moodS=d=>d?.mood?[0,.2,.55,1][d.mood]:0;
-const kcalS=d=>has(d?.kcal)&&d.kcal!=='-'?clamp(1-Math.abs(d.kcal-TARGET)/800):0;
+const kcalS=d=>has(d?.kcal)&&d.kcal!=='-'?clamp(1-Math.abs(d.kcal-goal(d))/800):0;
 const any=d=>!!d&&(d.h.length>0||has(d.sleep)||has(d.kcal)||!!d.mood);
 const total=d=>any(d)?(d.h.length+sleepS(d)+moodS(d)+kcalS(d))/(H.length+3):0;
 let col=null,ready=false;const dirty=new Set(),queue={};
@@ -130,7 +225,7 @@ $(id).replaceChildren(head,body)}
 const box=(a,click)=>{const b=el('button');if(a)b.style.background=`rgba(57,211,83,${a})`;b.onclick=click;return b};
 const set=(k,f,v)=>{const d=day(k);d[f]=d[f]===v?undefined:v;save(k);draw()};
 const kcal=k=>{const i=el('input'),a=kcalS(D[k]);i.type='text';i.maxLength=5;i.value=D[k]?.kcal??'';if(i.value==='-'){i.style.background='#b3261e';i.style.color='#fff'}
-if(a){i.style.background=`rgba(57,211,83,${a})`;if(a>.5)i.style.color='#06210d'}
+const over=(parseFloat(D[k]?.kcal)||0)-goal(D[k]);if(over>0){i.style.background=`rgba(229,57,53,${Math.max(.25,Math.min(1,over/700))})`;i.style.color='#fff'}else if(a){i.style.background=`rgba(57,211,83,${a})`;if(a>.5)i.style.color='#06210d'}
 i.onchange=()=>{const v=i.value.trim().replace(/[–—]/,'-');if(v!==''&&v!=='-'&&!/^\d+$/.test(v)){i.value=D[k]?.kcal??'';$('msg').textContent='Kalori için sayı ya da tire (-) yaz.';return}day(k).kcal=v;save(k);setTimeout(draw)};return i};
 table('month',[...H.map((h,i)=>[h,k=>box(D[k]?.h.includes(i)?1:0,()=>toggle(k,i))]),
 ['Kalori',kcal],
@@ -147,17 +242,25 @@ $('today').replaceChildren(top,el('h3','Alışkanlıklar'),
 box('list',H.map((h,i)=>btn((x.h.includes(i)?'✓  ':'')+h,x.h.includes(i),()=>toggle(cur,i)))),
 el('h3','Kalori'),k,el('h3','Uyku (saat)'),
 box('seg',[4,5,6,7,8,9].map(v=>btn(v===9?'9+':String(v),has(x.sleep)&&sh(x.sleep)===v,()=>set(cur,'sleep',v)))),
-el('h3','Mod'),box('seg',MOOD.map(([v,n])=>btn(n,x.mood===v,()=>set(cur,'mood',v)))))}
+el('h3','Modum'),box('seg',MOOD.map(([v,n])=>btn(n,x.mood===v,()=>set(cur,'mood',v)))))}
 let run=0;const d=new Date(now);if(!any(D[iso(d)]))d.setDate(d.getDate()-1);
 while(any(D[iso(d)])){run++;d.setDate(d.getDate()-1)}
 $('streak').textContent=`Güncel seri: ${run} gün`;today()}
 let cur=iso(now);
-function tab(n){document.body.dataset.tab=n;$('nav').replaceChildren(...['Bugün','Tablo','Uyku','Mod'].map((t,i)=>btn(t,i===n,()=>{tab(i);scrollTo(0,0)})))}
+window.tab=tab;
+function tab(n){document.getElementById('meals').close();document.body.dataset.tab=n;$('nav').replaceChildren(...['Bugün','Tablo','Uyku','Modum'].map((t,i)=>btn(t,i===n,()=>{tab(i);scrollTo(0,0)})),btn('Öğünlerim',false,()=>window.openMeals()))}
 tab(0);
 $('prev').onclick=()=>{view.setMonth(view.getMonth()-1);draw()};
 $('next').onclick=()=>{view.setMonth(view.getMonth()+1);draw()};
 $('exp').onclick=()=>{$('bk').value=JSON.stringify(D);$('bk').select()};
 $('imp').onclick=()=>{try{const o=JSON.parse($('bk').value);if(!o||!Object.values(o).every(v=>Array.isArray(v.h)))throw 0;D={...D,...o};save(...Object.keys(o));draw()}catch(e){$('msg').textContent='Yedek metni geçersiz.'}};
+window.activeDay=()=>matchMedia('(max-width:700px)').matches?cur:iso(new Date());
+window.getKcal=k=>D[k]?.kcal??'';
+window.getMeals=k=>D[k]?.meals||[];
+const mk=m=>m.items.reduce((a,x)=>a+x.kcal,0);
+function shift(k,n,prev){const d=day(k),v=Math.max(0,(parseInt(d.kcal,10)||0)+n);d.kcal=v?String(v):(prev==='-'?'-':'')}
+window.setMeal=(k,m)=>{const d=day(k),ms=d.meals||[],old=ms.find(x=>x.id===m.id),copy={...m,prev:old?old.prev:(d.kcal??'')};shift(k,mk(m)-(old?mk(old):0),copy.prev);d.meals=old?ms.map(x=>x.id===m.id?copy:x):[...ms,copy];save(k);draw()};
+window.removeMeal=(k,id)=>{const d=day(k),m=(d.meals||[]).find(x=>x.id===id);if(!m)return;shift(k,-mk(m),m.prev);d.meals=d.meals.filter(x=>x!==m);save(k);draw()};
 draw();sync();
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
 </script>
