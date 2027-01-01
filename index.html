@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="theme-color" content="#17181c">
+<title>Günlük Takip</title>
+<meta name="claude:search" content="Günlük alışkanlık takip uygulaması. Koyu widget tasarımında yeşil katkı karesi tablosu, seri sayacı, günlük işaretleme, kalori, uyku ve ruh hali grafiği. Habit tracker.">
+<style>
+:root{--page:#dfe6ee;--bg:#17181c;--ink:#f0f1f3;--mut:#9a9da5;--cell:#2a2c32;color-scheme:light;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--page:#0c0d10;color-scheme:dark}}
+:root[data-theme="dark"]{--page:#0c0d10;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--page);color:var(--ink);font:15px/1.5 "Segoe UI",system-ui,sans-serif}
+main{max-width:70rem;margin:auto;padding:0 .75rem 1rem}
+section{background:linear-gradient(var(--bg) 85%,#1d4a25);border-radius:0 0 1.5rem 1.5rem;padding:1rem 1.25rem;margin-bottom:.75rem}
+section+section{border-radius:1.5rem;background:var(--bg)}
+h1,h2{font-size:1.1rem;margin:0}
+.top,.row{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.5rem}
+small{color:var(--mut)}.scroll{overflow-x:auto}
+#grid{display:grid;grid-template-rows:repeat(7,11px);grid-auto-flow:column;grid-auto-columns:11px;gap:3px;width:max-content;margin:.75rem 0}
+#grid i,.key i{border-radius:2px;background:var(--cell)}
+.key i{display:inline-block;width:11px;height:11px;margin:0 2px}
+i.l1{background:#0e4429!important}i.l2{background:#006d32!important}i.l3{background:#26a641!important}i.l4{background:#39d353!important}
+button,input{font:inherit;color:var(--ink);background:var(--cell);border:1px solid transparent;border-radius:.6rem;padding:.35rem .7rem}
+input{color-scheme:dark}input[type=number]{width:7rem}
+button{cursor:pointer}button[aria-pressed=true]{background:#26a641;color:#06210d}
+.chips{display:flex;flex-wrap:wrap;gap:.4rem;margin:.75rem 0}
+#dots{justify-content:center}
+svg{width:100%;height:auto;display:block}text{fill:var(--mut);font-size:10px}
+textarea{width:100%;height:4rem;background:var(--cell);color:var(--ink)}
+table{border-spacing:3px;width:100%}th{font-weight:400;font-size:12px;color:var(--mut);text-align:left;white-space:nowrap}thead th{text-align:center;font-size:11px}
+td{padding:0}td button{display:block;width:100%;min-width:17px;height:22px;padding:0;border-radius:3px}
+tr.sum th,tr.sum td{padding-top:6px}td button.now{border-color:var(--ink)}
+table{table-layout:fixed;min-width:960px}th:first-child{width:9.5rem}
+td input{display:block;width:100%;height:48px;padding:0;border-radius:3px;font-size:11px;text-align:center;writing-mode:vertical-rl;transform:rotate(180deg);font-variant-numeric:tabular-nums}
+table{table-layout:auto;min-width:0;width:auto;margin:auto}th:first-child{width:1.5rem}
+thead th{vertical-align:bottom}thead th span{display:inline-block;writing-mode:vertical-rl;transform:rotate(180deg);font-size:12px}
+td button{width:26px}td input{writing-mode:horizontal-tb;transform:none;height:22px;width:46px}
+.cols{display:flex;flex-wrap:wrap;gap:.75rem;align-items:flex-start;justify-content:center}
+.cols section{border-radius:1.5rem;background:var(--bg);margin:0;max-width:100%}
+.cols h2{height:2.25rem;line-height:2.25rem}.cols .top:first-child{height:2.25rem;flex-wrap:nowrap}.cols .top:first-child button{height:2.25rem;padding-block:0}
+.cols table{border-spacing:3px}.cols thead th{height:150px;padding:0}.cols tbody th{height:28px;line-height:1;padding:0}
+.cols td{width:32px;height:28px}.cols td button,.cols td input{width:32px;min-width:32px;height:28px;border-radius:4px}
+#today,#nav{display:none}
+@media(max-width:700px){
+body{background:var(--bg)}main{padding:0 .5rem 5.5rem}
+.cols{display:block}.cols section{display:none;padding:1rem .5rem}
+body[data-tab="0"] #today,body[data-tab="1"] .cols>section:nth-child(1),body[data-tab="2"] .cols>section:nth-child(2),body[data-tab="3"] .cols>section:nth-child(3){display:block}
+#nav{display:flex;position:fixed;left:0;right:0;bottom:0;background:#101114;padding:.5rem .5rem calc(.5rem + env(safe-area-inset-bottom,0px))}
+#nav button{flex:1;background:none;color:var(--mut);padding:.7rem 0}#nav button[aria-pressed=true]{background:#26a641;color:#06210d;font-weight:600}
+#today button{min-height:3rem}#today .list button{display:block;width:100%;text-align:left;margin-bottom:.5rem;border-radius:1rem;padding:0 1rem}
+#today h3{font-size:.9rem;color:var(--mut);margin:1rem 0 .4rem}#today .seg{display:flex;gap:.35rem}#today .seg button{flex:1;padding:0}
+#today input{width:100%;height:3rem;font-size:1.1rem;text-align:center}
+}
+</style>
+</head>
+<body>
+<main>
+<div class="cols">
+<section>
+<div class="top"><button id="prev" aria-label="Önceki ay">‹</button><h1 id="title"></h1><button id="next" aria-label="Sonraki ay">›</button></div>
+<div class="scroll"><table id="month"></table></div>
+<div class="top"><span id="streak"></span><small>Gri: boş. Yeşil ne kadar parlaksa skor o kadar yüksek.</small></div>
+</section>
+<section><h2>Uyku (saat)</h2><div class="scroll"><table id="sleepT"></table></div></section>
+<section><h2>Mod</h2><div class="scroll"><table id="moodT"></table></div>
+
+<details><summary>Yedek</summary><textarea id="bk" aria-label="Yedek metni"></textarea><div class="chips"><button id="exp">Yedek oluştur</button><button id="imp">Geri yükle</button></div></details>
+</section>
+<section id="today"></section>
+</div>
+<small id="msg" role="status">Otomatik kaydedilir.</small>
+<div class="chips" id="login" hidden><input type="email" id="mail" placeholder="E-posta" aria-label="E-posta"><input type="password" id="pw" placeholder="Şifre (en az 6)" aria-label="Şifre"><button id="in">Giriş yap</button><button id="up">Hesap oluştur</button></div>
+<nav id="nav"></nav>
+</main>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script><script src="config.js"></script>
+<script>
+const $=id=>document.getElementById(id),KEY='takip-v3';
+const H=['Ağırlık antrenmanı','Kardiyo','Sağlıklı yemek','Gece yemek yemedim','Kitap okudum','İngilizce çalıştım','Gitar çaldım'];
+const MOOD=[[3,'İyi'],[2,'Orta'],[1,'Kötü']],TARGET=2300;
+let D={};
+try{const s=localStorage.getItem(KEY);if(s)D=JSON.parse(s);else{D=JSON.parse(localStorage.getItem('takip-v2'))||{};for(const d of Object.values(D))d.h=d.h.filter(i=>i!==3)}}catch(e){}
+const iso=d=>new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10);
+const now=new Date();now.setHours(12,0,0,0);
+let view=new Date(now.getFullYear(),now.getMonth(),1,12);
+const has=v=>v!==undefined&&v!=='';
+const clamp=v=>Math.max(.15,Math.min(1,v));
+const sleepS=d=>has(d?.sleep)?clamp((d.sleep-3)/5):0;
+const moodS=d=>d?.mood?[0,.2,.55,1][d.mood]:0;
+const kcalS=d=>has(d?.kcal)&&d.kcal!=='-'?clamp(1-Math.abs(d.kcal-TARGET)/800):0;
+const any=d=>!!d&&(d.h.length>0||has(d.sleep)||has(d.kcal)||!!d.mood);
+const total=d=>any(d)?(d.h.length+sleepS(d)+moodS(d)+kcalS(d))/(H.length+3):0;
+let col=null,ready=false;const dirty=new Set(),queue={};
+const status=t=>$('msg').textContent=t;
+try{JSON.parse(localStorage.getItem(KEY+'-d')||'[]').forEach(k=>dirty.add(k))}catch(e){}
+function keep(){try{localStorage.setItem(KEY+'-d',JSON.stringify([...dirty]))}catch(e){}}
+function push(k){queue[k]=(queue[k]||Promise.resolve()).then(()=>col.doc(k).set(JSON.parse(JSON.stringify(D[k])))).then(()=>status('Eşitlendi.')).catch(()=>{dirty.add(k);status('Buluta kaydedilemedi, bu cihazda duruyor.')})}
+function cache(){try{localStorage.setItem(KEY,JSON.stringify(D))}catch(e){}}
+function save(...ks){cache();for(const k of ks){if(ready)push(k);else dirty.add(k)}keep();if(!ready)status('Bu cihaza kaydedildi, henüz eşitlenmedi.')}
+function sync(){
+if(!window.firebase||!window.FIREBASE){status('Eşitleme kapalı: veriler yalnızca bu cihazda.');return}
+firebase.initializeApp(window.FIREBASE);const auth=firebase.auth(),db=firebase.firestore();
+db.enablePersistence().catch(()=>{});
+const go=f=>auth[f]($('mail').value.trim(),$('pw').value).catch(e=>status('Giriş olmadı: '+e.code));
+$('in').onclick=()=>go('signInWithEmailAndPassword');$('up').onclick=()=>go('createUserWithEmailAndPassword');
+let stop;auth.onAuthStateChanged(u=>{$('login').hidden=!!u;if(stop)stop();ready=false;
+if(!u){status('Eşitlemek için giriş yap.');return}
+col=db.collection('users/'+u.uid+'/days');
+stop=col.onSnapshot({includeMetadataChanges:true},q=>{if(q.metadata.fromCache&&!ready)return;
+const seen=new Set();q.forEach(d=>{seen.add(d.id);if(!dirty.has(d.id)){const v=d.data();D[d.id]={...v,h:[...(v.h||[])]}}});
+if(!ready){ready=true;for(const k in D)if(!seen.has(k))dirty.add(k);status('Eşitlendi.')}
+for(const k of dirty){dirty.delete(k);push(k)}keep();
+cache();if(document.activeElement?.tagName!=='INPUT')draw()},()=>status('Eşitleme kesildi. Firestore kurallarını kontrol et.'))})}
+const el=(t,x)=>{const e=document.createElement(t);if(x!=null)e.textContent=x;return e};
+function btn(text,on,fn){const b=el('button',text);b.setAttribute('aria-pressed',on);b.onclick=fn;return b}
+const day=k=>D[k]??={h:[]};
+function toggle(k,i){const d=day(k);d.h=d.h.includes(i)?d.h.filter(v=>v!==i):[...d.h,i];save(k);draw()}
+function draw(){
+const y=view.getFullYear(),m=view.getMonth(),n=new Date(y,m+1,0).getDate();
+const keys=Array.from({length:n},(_,i)=>iso(new Date(y,m,i+1,12)));
+$('title').textContent=view.toLocaleDateString('tr-TR',{month:'long',year:'numeric'});
+const sh=v=>Math.max(4,Math.min(9,Math.round(v)));
+function table(id,rows){
+const head=el('thead'),hr=el('tr');hr.append(el('th',''),...rows.map(([name])=>{const th=el('th');th.append(el('span',name));return th}));head.append(hr);
+const body=el('tbody');
+keys.forEach((k,n)=>{const tr=el('tr');tr.append(el('th',n+1));
+for(const [name,cell] of rows){const td=el('td'),c=cell(k);c.setAttribute('aria-label',`${n+1}: ${name}`);c.title=c.getAttribute('aria-label');if(k===iso(now))c.classList.add('now');td.append(c);tr.append(td)}body.append(tr)});
+$(id).replaceChildren(head,body)}
+const box=(a,click)=>{const b=el('button');if(a)b.style.background=`rgba(57,211,83,${a})`;b.onclick=click;return b};
+const set=(k,f,v)=>{const d=day(k);d[f]=d[f]===v?undefined:v;save(k);draw()};
+const kcal=k=>{const i=el('input'),a=kcalS(D[k]);i.type='text';i.maxLength=5;i.value=D[k]?.kcal??'';if(i.value==='-'){i.style.background='#b3261e';i.style.color='#fff'}
+if(a){i.style.background=`rgba(57,211,83,${a})`;if(a>.5)i.style.color='#06210d'}
+i.onchange=()=>{const v=i.value.trim().replace(/[–—]/,'-');if(v!==''&&v!=='-'&&!/^\d+$/.test(v)){i.value=D[k]?.kcal??'';$('msg').textContent='Kalori için sayı ya da tire (-) yaz.';return}day(k).kcal=v;save(k);setTimeout(draw)};return i};
+table('month',[...H.map((h,i)=>[h,k=>box(D[k]?.h.includes(i)?1:0,()=>toggle(k,i))]),
+['Kalori',kcal],
+['Gün skoru',k=>{const b=box(total(D[k]));b.disabled=true;return b},'sum']]);
+table('sleepT',[9,8,7,6,5,4].map(v=>[v===9?'9+':String(v),k=>{const d=D[k];return box(has(d?.sleep)&&sh(d.sleep)===v?sleepS(d):0,()=>set(k,'sleep',v))}]));
+table('moodT',MOOD.map(([v,n])=>[n,k=>box(D[k]?.mood===v?moodS(D[k]):0,()=>set(k,'mood',v))]));
+function today(){
+const x=D[cur]||{h:[]},d=new Date(cur+'T12:00');
+const box=(cls,items)=>{const e=el('div');e.className=cls;e.append(...items);return e};
+const move=n=>{d.setDate(d.getDate()+n);cur=iso(d);view=new Date(d.getFullYear(),d.getMonth(),1,12);draw()};
+const top=box('top',[btn('‹',false,()=>move(-1)),el('h1',d.toLocaleDateString('tr-TR',{day:'numeric',month:'long',weekday:'long'})),btn('›',false,()=>move(1))]);
+const k=kcal(cur);k.setAttribute('aria-label','Kalori');k.inputMode='text';
+$('today').replaceChildren(top,el('h3','Alışkanlıklar'),
+box('list',H.map((h,i)=>btn((x.h.includes(i)?'✓  ':'')+h,x.h.includes(i),()=>toggle(cur,i)))),
+el('h3','Kalori'),k,el('h3','Uyku (saat)'),
+box('seg',[4,5,6,7,8,9].map(v=>btn(v===9?'9+':String(v),has(x.sleep)&&sh(x.sleep)===v,()=>set(cur,'sleep',v)))),
+el('h3','Mod'),box('seg',MOOD.map(([v,n])=>btn(n,x.mood===v,()=>set(cur,'mood',v)))))}
+let run=0;const d=new Date(now);if(!any(D[iso(d)]))d.setDate(d.getDate()-1);
+while(any(D[iso(d)])){run++;d.setDate(d.getDate()-1)}
+$('streak').textContent=`Güncel seri: ${run} gün`;today()}
+let cur=iso(now);
+function tab(n){document.body.dataset.tab=n;$('nav').replaceChildren(...['Bugün','Tablo','Uyku','Mod'].map((t,i)=>btn(t,i===n,()=>{tab(i);scrollTo(0,0)})))}
+tab(0);
+$('prev').onclick=()=>{view.setMonth(view.getMonth()-1);draw()};
+$('next').onclick=()=>{view.setMonth(view.getMonth()+1);draw()};
+$('exp').onclick=()=>{$('bk').value=JSON.stringify(D);$('bk').select()};
+$('imp').onclick=()=>{try{const o=JSON.parse($('bk').value);if(!o||!Object.values(o).every(v=>Array.isArray(v.h)))throw 0;D={...D,...o};save(...Object.keys(o));draw()}catch(e){$('msg').textContent='Yedek metni geçersiz.'}};
+draw();sync();
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
+</script>
+</body>
+</html>
