@@ -3,17 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="theme-color" content="#17181c">
+<link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="theme-color" content="#001f54">
 <title>Günlük Takip</title>
 <meta name="claude:search" content="Günlük alışkanlık takip uygulaması. Koyu widget tasarımında yeşil katkı karesi tablosu, seri sayacı, günlük işaretleme, kalori, uyku ve ruh hali grafiği. Habit tracker.">
 <style>
-:root{--page:#dfe6ee;--bg:#17181c;--ink:#f0f1f3;--mut:#9a9da5;--cell:#2a2c32;color-scheme:light;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
-@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--page:#0c0d10;color-scheme:dark}}
-:root[data-theme="dark"]{--page:#0c0d10;color-scheme:dark}
+:root{--page:#00163d;--bg:#001f54;--ink:#f7fafc;--mut:#b3c3d1;--cell:#14356e;color-scheme:light;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--page:#00163d;color-scheme:dark}}
+:root[data-theme="dark"]{--page:#00163d;color-scheme:dark}
 *{box-sizing:border-box}
 body{margin:0;background:var(--page);color:var(--ink);font:15px/1.5 "Segoe UI",system-ui,sans-serif}
 main{max-width:70rem;margin:auto;padding:0 .75rem 1rem}
-section{background:linear-gradient(var(--bg) 85%,#1d4a25);border-radius:0 0 1.5rem 1.5rem;padding:1rem 1.25rem;margin-bottom:.75rem}
+section{background:linear-gradient(var(--bg) 85%,#14356e);border-radius:0 0 1.5rem 1.5rem;padding:1rem 1.25rem;margin-bottom:.75rem}
 section+section{border-radius:1.5rem;background:var(--bg)}
 h1,h2{font-size:1.1rem;margin:0}
 .top,.row{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.5rem}
@@ -21,10 +21,10 @@ small{color:var(--mut)}.scroll{overflow-x:auto}
 #grid{display:grid;grid-template-rows:repeat(7,11px);grid-auto-flow:column;grid-auto-columns:11px;gap:3px;width:max-content;margin:.75rem 0}
 #grid i,.key i{border-radius:2px;background:var(--cell)}
 .key i{display:inline-block;width:11px;height:11px;margin:0 2px}
-i.l1{background:#0e4429!important}i.l2{background:#006d32!important}i.l3{background:#26a641!important}i.l4{background:#39d353!important}
+i.l1{background:#495f27!important}i.l2{background:#769619!important}i.l3{background:#a8cc0d!important}i.l4{background:#dbff00!important}
 button,input{font:inherit;color:var(--ink);background:var(--cell);border:1px solid transparent;border-radius:.6rem;padding:.35rem .7rem}
 input{color-scheme:dark}input[type=number]{width:7rem}
-button{cursor:pointer}button[aria-pressed=true]{background:#26a641;color:#06210d}
+button{cursor:pointer}button[aria-pressed=true]{background:#dbff00;color:#001f54}
 .chips{display:flex;flex-wrap:wrap;gap:.4rem;margin:.75rem 0}
 #dots{justify-content:center}
 svg{width:100%;height:auto;display:block}text{fill:var(--mut);font-size:10px}
@@ -47,20 +47,20 @@ td button{width:26px}td input{writing-mode:horizontal-tb;transform:none;height:2
 body{background:var(--bg)}main{padding:0 .5rem 5.5rem}
 .cols{display:block}.cols section{display:none;padding:1rem .5rem}
 body[data-tab="0"] #today,body[data-tab="1"] .cols>section:nth-child(1),body[data-tab="2"] .cols>section:nth-child(2),body[data-tab="3"] .cols>section:nth-child(3){display:block}
-#nav{display:flex;position:fixed;left:0;right:0;bottom:0;background:#101114;padding:.5rem .5rem calc(.5rem + env(safe-area-inset-bottom,0px))}
-#nav button{flex:1;background:none;color:var(--mut);padding:.7rem 0}#nav button[aria-pressed=true]{background:#26a641;color:#06210d;font-weight:600}
+#nav{display:flex;position:fixed;left:0;right:0;bottom:0;background:#00163d;padding:.5rem .5rem calc(.5rem + env(safe-area-inset-bottom,0px))}
+#nav button{flex:1;background:none;color:var(--mut);padding:.7rem 0}#nav button[aria-pressed=true]{background:#dbff00;color:#001f54;font-weight:600}
 #today button{min-height:3rem}#today .list button{display:block;width:100%;text-align:left;margin-bottom:.5rem;border-radius:1rem;padding:0 1rem}
 #today h3{font-size:.9rem;color:var(--mut);margin:1rem 0 .4rem}#today .seg{display:flex;gap:.35rem}#today .seg button{flex:1;padding:0}
 #today input{width:100%;height:3rem;font-size:1.1rem;text-align:center}
 }
 .cols td input{width:44px;min-width:44px;font-size:14px;font-weight:600}
 th,thead th span{font-weight:400;font-size:13px;color:var(--ink)}
-:root{--mut:#c3c6cd}
+:root{--mut:#c5d3de}
 .cols td input{font-weight:400;font-size:15px}
 [hidden]{display:none!important}
-#fab{position:fixed;right:1rem;bottom:1rem;background:#26a641;color:#06210d;border-radius:2rem;padding:.8rem 1.2rem;font-weight:600;box-shadow:0 4px 14px #0008;z-index:2}
+#fab{position:fixed;right:1rem;bottom:1rem;background:#dbff00;color:#001f54;border-radius:2rem;padding:.8rem 1.2rem;font-weight:600;box-shadow:0 4px 14px #0008;z-index:2}
 @media(max-width:700px){#fab{bottom:calc(5rem + env(safe-area-inset-bottom,0px))}#today{padding-bottom:4rem!important}}
-dialog{width:min(30rem,calc(100% - 1.5rem));background:var(--bg);color:var(--ink);border:1px solid #3a3d45;border-radius:1.25rem;padding:1rem}
+dialog{width:min(30rem,calc(100% - 1.5rem));background:var(--bg);color:var(--ink);border:1px solid #234a8a;border-radius:1.25rem;padding:1rem}
 dialog::backdrop{background:#000a}dialog textarea{height:5rem;border-radius:.6rem;padding:.5rem}dialog input[type=file]{width:100%;margin:.5rem 0}
 #items .row{margin:.35rem 0;flex-wrap:nowrap}#items input{width:6rem;flex:none}
 #mfab{position:fixed;left:1rem;bottom:1rem;border-radius:2rem;padding:.8rem 1.2rem;z-index:2;box-shadow:0 4px 14px #0008}
@@ -88,12 +88,14 @@ h1,h2,h3,thead th span,button,label>span:first-child,label,small,#streak,summary
 .ex input{background:none;border:0;padding:.3rem .2rem;width:100%;min-width:0;border-radius:.4rem}.ex input:focus,.add input{background:var(--cell)}
 .ex .kgi,.ex .sr{text-align:center}
 .ex .tick{width:1.8rem;height:1.8rem;padding:0;border-radius:50%;background:none;border:2px solid var(--mut)}
-.ex .tick[aria-pressed=true]{background:#26a641;border-color:#26a641;color:#06210d}
+.ex .tick[aria-pressed=true]{background:#dbff00;border-color:#dbff00;color:#001f54}
 .ex.on input{opacity:.5}.ex .del{background:none;color:var(--mut);padding:0;font-size:.85rem}
 .ex.hd{font-size:.75rem;color:var(--mut);text-align:center}.ex.hd span:nth-child(2){text-align:left}.ex.add{margin-bottom:1rem}
 #gym .dayname{display:block;width:100%;background:none;border:0;border-bottom:2px solid var(--cell);border-radius:0;font-size:1.4rem!important;font-weight:700;padding:.3rem 0;margin:.25rem 0 .5rem}
 #gym .wide{width:100%;min-height:3rem;margin:.3rem 0}
 @media(max-width:700px){#gfab{display:none}#nav button{font-size:10.5px;padding-inline:0}}
+@media(max-width:700px){#nav{display:grid;grid-template-columns:repeat(3,1fr);gap:.25rem}#nav button{font-size:15px;padding:.6rem 0}#fab{bottom:calc(7.5rem + env(safe-area-inset-bottom,0px))}main{padding-bottom:calc(8rem + env(safe-area-inset-bottom,0px))}#meals,#gym{padding-bottom:calc(9rem + env(safe-area-inset-bottom,0px))}}
+body,#meals,#gym{background:radial-gradient(circle at 100% 0,#ffffff8c,#fff0 52%),radial-gradient(circle at 0 45%,#ffffff66,#fff0 48%),radial-gradient(circle at 90% 85%,#ffffff73,#fff0 50%),var(--bg);background-attachment:fixed}@media(max-width:700px){section,section+section,.cols section,#today{background:transparent}}
 </style>
 </head>
 <body>
@@ -267,10 +269,10 @@ const body=el('tbody');
 keys.forEach((k,n)=>{const tr=el('tr');tr.append(el('th',n+1));
 for(const [name,cell] of rows){const td=el('td'),c=cell(k);c.setAttribute('aria-label',`${n+1}: ${name}`);c.title=c.getAttribute('aria-label');if(k===iso(now))c.classList.add('now');td.append(c);tr.append(td)}body.append(tr)});
 $(id).replaceChildren(head,body)}
-const box=(a,click)=>{const b=el('button');if(a)b.style.background=`rgba(57,211,83,${a})`;b.onclick=click;return b};
+const box=(a,click)=>{const b=el('button');if(a)b.style.background=`rgba(219,255,0,${a})`;b.onclick=click;return b};
 const set=(k,f,v)=>{const d=day(k);d[f]=d[f]===v?undefined:v;save(k);draw()};
 const kcal=k=>{const i=el('input'),a=kcalS(D[k]);i.type='text';i.maxLength=5;i.value=D[k]?.kcal??'';if(i.value==='-'){i.style.background='#b3261e';i.style.color='#fff'}
-const over=(parseFloat(D[k]?.kcal)||0)-goal(D[k]);if(over>0){i.style.background=`rgba(229,57,53,${Math.max(.25,Math.min(1,over/700))})`;i.style.color='#fff'}else if(a){i.style.background=`rgba(57,211,83,${a})`;if(a>.5)i.style.color='#06210d'}
+const over=(parseFloat(D[k]?.kcal)||0)-goal(D[k]);if(over>0){i.style.background=`rgba(229,57,53,${Math.max(.25,Math.min(1,over/700))})`;i.style.color='#fff'}else if(a){i.style.background=`rgba(219,255,0,${a})`;if(a>.5)i.style.color='#001f54'}
 i.onchange=()=>{const v=i.value.trim().replace(/[–—]/,'-');if(v!==''&&v!=='-'&&!/^\d+$/.test(v)){i.value=D[k]?.kcal??'';$('msg').textContent='Kalori için sayı ya da tire (-) yaz.';return}day(k).kcal=v;save(k);setTimeout(draw)};return i};
 table('month',[...H.map((h,i)=>[h,k=>box(D[k]?.h.includes(i)?1:0,()=>toggle(k,i))]),
 ['Kalori',kcal],
